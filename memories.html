@@ -66,8 +66,26 @@ setInterval(updateCounter, 1000);
 const music = document.getElementById("memoryMusic");
 if (music) {
     music.volume = 1;
-    const play = music.play();
-    if (play && typeof play.catch === "function") play.catch(() => {});
+    const savedTime = Number(sessionStorage.getItem("adhamSamaSongTime"));
+    if (Number.isFinite(savedTime) && savedTime >= 0) {
+        music.addEventListener("loadedmetadata", () => {
+            if (Number.isFinite(music.duration) && music.duration > 0) {
+                music.currentTime = Math.min(savedTime, Math.max(0, music.duration - 0.25));
+            } else {
+                music.currentTime = savedTime;
+            }
+            sessionStorage.removeItem("adhamSamaSongTime");
+            const play = music.play();
+            if (play && typeof play.catch === "function") play.catch(() => {});
+        }, { once: true });
+        // لو البيانات محمّلة بالفعل، نفّذ الاستعادة فورًا.
+        if (music.readyState >= 1) {
+            music.dispatchEvent(new Event("loadedmetadata"));
+        }
+    } else {
+        const play = music.play();
+        if (play && typeof play.catch === "function") play.catch(() => {});
+    }
 }
 </script>
 </body>

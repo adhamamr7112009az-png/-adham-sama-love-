@@ -55,5 +55,10 @@ setInterval(createHeart,400);
 
 
 function openMemories() {
+    // احفظ موضع الأغنية قبل الانتقال حتى تكمل من نفس الثانية.
+    const music = document.getElementById("backgroundMusic");
+    if (music && Number.isFinite(music.currentTime)) {
+        sessionStorage.setItem("adhamSamaSongTime", String(music.currentTime));
+    }
     window.location.href = "memories.html";
 }
