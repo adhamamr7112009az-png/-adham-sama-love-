@@ -316,3 +316,23 @@ button, .love-btn { box-shadow: 0 0 18px rgba(190, 120, 255, .18); }
     margin-top: 18px;
     margin-bottom: 14px;
 }
+
+.memory-page {
+    width: 100%;
+    padding: 1px 0 30px;
+}
+.memory-page .message-card {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 650px;
+}
+.back-link {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #9b59c7, #6f36a0);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(190, 120, 255, .18);
+}

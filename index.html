@@ -64,41 +64,11 @@
         </p>
     </div>
 
-    <button class="love-btn" type="button" onclick="showAnniversary()">❤️ بحبك ❤️</button>
+    <button class="love-btn" type="button" onclick="openMemories()">❤️ بحبك ❤️</button>
 
-    <section id="anniversary" class="message-card anniversary hidden" aria-live="polite">
-        <h1>❤️ أنا وإنتِ ❤️</h1>
-        <p class="counter-intro">بقالنا مع بعض</p>
-        <div class="counter-grid">
-            <div class="counter-unit"><strong id="days">0</strong><span>يوم</span></div>
-            <div class="counter-unit"><strong id="hours">0</strong><span>ساعة</span></div>
-            <div class="counter-unit"><strong id="minutes">0</strong><span>دقيقة</span></div>
-            <div class="counter-unit"><strong id="seconds">0</strong><span>ثانية</span></div>
-        </div>
-        <p class="since-date">من يوم 9 سبتمبر 2026، الساعة 2:06 صباحًا ❤️</p>
-        <p class="counter-note">وكل ثانية بتعدّي بتخلّي حكايتنا أحلى ❤️</p>
 
-        <div class="eyes-memory">
-            <img src="sama-eyes.jpg" alt="صورة عيون سما" class="eyes-photo">
-            <h2>عيونك ❤️</h2>
-            <p>
-                دي صورة عيونك، الصورة اللي حطيتها على الشاشة عشان كل ما أشوفها
-                أفتكر اللي عمري ما هنساه: إن معايا أجمل وأحن شخصية في الدنيا،
-                وبموت فيها، وهي بتحبني ❤️
-            </p>
-        </div>
 
-        <div class="eyes-memory second-memory">
-            <img src="sama-outing.jpg" alt="صورة سما في الخروجة" class="eyes-photo second-photo">
-            <h2>وتاني أحلى صورة ليكي ❤️</h2>
-            <p>
-                ودي تاني أحلى صورة لعيونك، ومعاها فكرة إن شكلك كان قمر في الخروجة.
-                كنت غيران عشان مشوفتش القمر بتاعي يومها، وكنت غيران موت ❤️
-            </p>
-        </div>
-    </section>
-
-    <audio controls autoplay loop>
+    <audio id="backgroundMusic" controls loop preload="auto">
         <source src="song.mp3" type="audio/mpeg">
     </audio>
 

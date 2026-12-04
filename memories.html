@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adham ❤️ Sama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hearts"></div>
+
+<main class="memory-page">
+    <section class="message-card anniversary">
+        <h1>❤️ أنا وإنتِ ❤️</h1>
+        <p class="counter-intro">بقالنا مع بعض</p>
+        <div class="counter-grid">
+            <div class="counter-unit"><strong id="days">0</strong><span>يوم</span></div>
+            <div class="counter-unit"><strong id="hours">00</strong><span>ساعة</span></div>
+            <div class="counter-unit"><strong id="minutes">00</strong><span>دقيقة</span></div>
+            <div class="counter-unit"><strong id="seconds">00</strong><span>ثانية</span></div>
+        </div>
+        <p class="since-date">من يوم 9 سبتمبر 2026، الساعة 2:06 صباحًا ❤️</p>
+        <p class="counter-note">وكل ثانية بتعدّي بتخلّي حكايتنا أحلى ❤️</p>
+
+        <div class="eyes-memory">
+            <img src="sama-eyes.jpg" alt="صورة عيون سما" class="eyes-photo">
+            <h2>عيونك ❤️</h2>
+            <p>
+                دي صورة عيونك، الصورة اللي حطيتها على الشاشة عشان كل ما أشوفها
+                أفتكر اللي عمري ما هنساه: إن معايا أجمل وأحن شخصية في الدنيا،
+                وبموت فيها، وهي بتحبني ❤️
+            </p>
+        </div>
+
+        <div class="eyes-memory second-memory">
+            <img src="sama-outing.jpg" alt="صورة سما في الخروجة" class="eyes-photo second-photo">
+            <h2>وتاني أحلى صورة ليكي ❤️</h2>
+            <p>
+                ودي تاني أحلى صورة لعيونك، ومعاها فكرة إن شكلك كان قمر في الخروجة.
+                كنت غيران عشان مشوفتش القمر بتاعي يومها، وكنت غيران موت ❤️
+            </p>
+        </div>
+
+        <a class="back-link" href="index.html">رجوع ❤️</a>
+    </section>
+</main>
+
+<audio id="memoryMusic" autoplay loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const anniversaryStart = new Date(2026, 8, 9, 2, 6, 0);
+function updateCounter() {
+    const diff = Math.max(0, Date.now() - anniversaryStart.getTime());
+    const total = Math.floor(diff / 1000);
+    document.getElementById("days").textContent = Math.floor(total / 86400);
+    document.getElementById("hours").textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(total % 60).padStart(2, "0");
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// محاولة تشغيل الأغنية عند دخول الصفحة؛ قد يمنع المتصفح التشغيل التلقائي بعد الانتقال.
+const music = document.getElementById("memoryMusic");
+if (music) {
+    music.volume = 1;
+    const play = music.play();
+    if (play && typeof play.catch === "function") play.catch(() => {});
+}
+</script>
+</body>
+</html>
